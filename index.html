@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cookie Monster Challenge</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            padding: 50px;
+            background-color: #f0f8ff;
+        }
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        .cookie-image {
+            font-size: 100px;
+            margin: 20px 0;
+        }
+        button {
+            background-color: #4CAF50;
+            color: white;
+            padding: 15px 32px;
+            text-align: center;
+            font-size: 16px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            margin: 10px;
+        }
+        button:hover {
+            background-color: #45a049;
+        }
+        .hint {
+            background-color: #fff3cd;
+            border: 1px solid #ffeaa7;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 20px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🍪 Cookie Monster's Secret 🍪</h1>
+        <div class="cookie-image">🍪</div>
+        
+        <p>Welcome to Cookie Monster's bakery! I've hidden something special for you...</p>
+        
+        <div class="hint">
+            <strong>Hint:</strong> Cookie Monster always keeps his secrets in the cookie jar! 
+            Use your browser's developer tools to find what's been stored.
+        </div>
+        
+        <button onclick="showMessage()">Enter the Bakery</button>
+        <button onclick="giveHint()">Need a Hint?</button>
+        
+        <div id="message" style="margin-top: 20px; font-size: 18px;"></div>
+    </div>
+
+    <script>
+        function setCookieWithFlag() {
+            const flag = "FLAG{c00k13_m0n5t3r_l0v3s_s3cr3ts}";
+            const encodedFlag = btoa(flag);
+            
+            document.cookie = `treasure=${encodedFlag}; path=/; max-age=3600`;
+            
+            document.cookie = `session_id=${btoa("user123")}; path=/; max-age=3600`;
+            document.cookie = `preferences=${btoa("dark_mode=true")}; path=/; max-age=3600`;
+            document.cookie = `last_visit=${btoa("2025-09-10")}; path=/; max-age=3600`;
+        }
+
+        function showMessage() {
+            setCookieWithFlag();
+            document.getElementById("message").innerHTML = 
+                "🍪 Welcome! Cookie Monster has left you some treats...<br>" +
+                "<em>Find the treasure!</em>";
+        }
+
+        function giveHint() {
+            document.getElementById("message").innerHTML = 
+                "🔍 <strong>Hint:</strong> Right-click → Inspect Element 🍪<br>" +
+                "Look for something that might be encoded... 🕵️‍♂️";
+        }
+
+        window.onload = function() {
+            setCookieWithFlag();
+        }
+    </script>
+</body>
+</html>
